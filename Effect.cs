@@ -190,4 +190,32 @@ namespace Pathfinder2EActionEvaluator
         }
 
     }
+
+    class Slow : Spell
+    {
+        //Pretty Boilerplate, nothing special to specify
+        public Slow(int dc, int at, Tradition t) : base(dc, at, t)
+        {
+        }
+
+        //The spell targets 1 creature initially, but can heighten to target up to 10
+        override public List<int> getMaxTargets()
+        {
+            return new List<int>([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        }
+
+        //This spell always costs two actions to cast
+        override public List<int> getActionInvestments()
+        {
+            List<int> l = new List<int>();
+            l.Add(2);
+            return l;
+        }
+
+        override public (int actions, int reactions) simulateActionCostForEnemies(List<Creature> enemies)
+        {
+            //design simulation here
+            return (0, 0);
+        }
+    }
 }
