@@ -215,7 +215,26 @@ namespace Pathfinder2EActionEvaluator
         override public (int actions, int reactions) simulateActionCostForEnemies(List<Creature> enemies)
         {
             //design simulation here
-            return (0, 0);
+            int actionCost = 0; //slow never takes reactions
+            foreach (Creature c in enemies)
+            {
+                Result r = c.fortitudeSave(this.spellDeeCee);
+                if (r == Result.Success)
+                {
+                    actionCost++;
+                }
+                else if (r == Result.Failure)
+                {
+                    //Remember, it's slowed 1 for 1 minute, so total action cost is 10
+                    actionCost = actionCost + 10;
+                }
+                else if (r == Result.CriticalFailure)
+                {
+                    //Remember, it's slowed 2 for 1 minute, so total action cost is 20
+                    actionCost = actionCost + 20;
+                }
+            }
+                return (actionCost, 0);
         }
     }
 }
